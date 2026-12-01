@@ -14,8 +14,7 @@
 </nav>
 
 <h1>THE CLEAN BREAKERS Playtest — Privacy Policy</h1>
-<p class="meta">Version 1.0 / Last updated: November 12, 2026</p>
-<p class="meta">Revised November 12, 2026: the contact form description was corrected to match how it actually works (minor change; version remains 1.0)</p>
+<p class="meta">Version 2.0 / Last updated: December 2, 2026</p>
 
 <p>This Privacy Policy explains how TylerWorks (the "Provider") handles information in the Playtest version of the game "THE CLEAN BREAKERS" (the "Playtest").</p>
 
@@ -26,7 +25,9 @@ Contact: contact form <a href="https://forms.gle/71q32SF4WA52dhFV9">https://form
 <h2>2. Consent and when the Playtest connects to online services</h2>
 <ol>
   <li>When you launch the Playtest for the first time, a consent screen for the <a href="terms_en.html">Terms of Use</a> and this Policy is shown. <strong>Until you agree, the Playtest does not connect (sign in) to Unity's online services.</strong></li>
-  <li>After you agree, each time you launch the Playtest it <strong>automatically signs in anonymously</strong> to Unity's service (Unity Authentication). This also applies when you only play "Bot Match" alone.</li>
+  <li>After you agree, each time you launch the Playtest it <strong>automatically signs in</strong> to Unity's service (Unity Authentication). This also applies when you only play "Bot Match" alone. If you launch the Steam version from Steam, this sign-in is linked to your Steam account (see "Steam information" in section 3). In the individually distributed version (launched without Steam), the sign-in is not linked to a Steam account and is anonymous.</li>
+  <li>The Playtest connects to voice chat (Unity Vivox) only after you agree, and only <strong>when you are in a room where the host has turned voice chat on and at least two people are present</strong>.</li>
+  <li>Saving career stats to the cloud (Unity Cloud Save) and communicating with Steam (Steam version only) also happen only after you agree.</li>
   <li>The versions of the Terms and Policy you agreed to are saved on your PC. If the Terms or this Policy change materially, the consent screen is shown again.</li>
   <li>After you agree, each time you launch the Playtest it reads one small file placed on GitHub, to check for announcements and versions (see "Startup check" in section 3). <strong>It does not read it until you agree.</strong></li>
 </ol>
@@ -36,21 +37,29 @@ Contact: contact form <a href="https://forms.gle/71q32SF4WA52dhFV9">https://form
 <table>
   <thead><tr><th>Information</th><th>What happens</th><th>Purpose</th></tr></thead>
   <tbody>
-    <tr><td><strong>Player name</strong> (nickname)</td><td>Entered by you and stored on your PC. Shown to and shared with other players in the same room and the host</td><td>Display in matches; reconnection</td></tr>
-    <tr><td><strong>Chat messages</strong></td><td>Sent to players in the same room and the host (the host can read them). The Playtest does not save chat to files</td><td>Showing messages</td></tr>
-    <tr><td><strong>Passcode</strong> (room join code)</td><td>Issued by Unity Relay when a room is created and shown on the host's screen (copy function available)</td><td>Joining a room</td></tr>
-    <tr><td><strong>Anonymous authentication ID, connection data, IP address</strong></td><td>After you agree, the Playtest connects to Unity services (Unity Authentication, Unity Relay) and signs in anonymously. By the nature of network communication, <strong>your IP address and similar data reach Unity's servers</strong>. The Provider has no mechanism to collect, store, or view these</td><td>Creating/joining rooms; relaying traffic</td></tr>
-    <tr><td><strong>Startup check</strong></td><td>After you agree, each time you launch the Playtest it reads one small file that the Provider has placed on GitHub (gist). It does not send your player name, ID, or game version. By the nature of network communication, <strong>your IP address, the time of the request, and the type of networking software reach GitHub</strong>. It is not read until you agree</td><td>Announcing new versions; temporarily disabling old versions or some features; announcing the end of the Playtest</td></tr>
+    <tr><td><strong>Player name</strong> (nickname)</td><td>Entered by you and stored on your PC. Shown to and shared with other players in the same room and the host. In the Steam version, your <strong>Steam profile name</strong> is used as the initial value when you first choose a name (you can keep it or change it; if your profile name is your real name, please change it to a nickname). It is used only as the initial value; if you later change your Steam profile name, your player name does not change automatically</td><td>Display in matches. Also used to handle reconnection, but only when the "Unity player ID" below is not available</td></tr>
+    <tr><td><strong>Chat messages</strong></td><td>Sent to players in the same room and the host (the host can read them). The Playtest does not save chat to files. The same applies to Quick Messages</td><td>Showing messages</td></tr>
+    <tr><td><strong>Voice (voice chat)</strong></td><td>In rooms where the host has turned voice chat on, your microphone audio reaches people in the same room via Unity's voice service (<strong>Unity Vivox</strong>). Who hears you depends on the situation (lobby, during a round, after being defeated, etc.). <strong>The Provider does not record or store voice.</strong> Vivox states that voice is relayed in real time and not retained. You can turn your microphone off or switch to push-to-talk in the settings. The Playtest does not connect to Vivox in rooms where the host has turned voice chat off, or in "Bot Match" with only one person</td><td>Conversation</td></tr>
+    <tr><td><strong>Voice status</strong></td><td>Whether your microphone or headphones are muted, and whether you are speaking, is visible to people in the same room</td><td>Showing voice status</td></tr>
+    <tr><td><strong>Information handled by Vivox</strong></td><td>When the Playtest connects to Vivox, Vivox handles a <strong>truncated IP address, a user ID, and a device ID</strong>, and states that it retains them for <strong>up to 30 days</strong>. <strong>This user ID is your Unity player ID (authentication ID) itself; it is passed to Vivox as-is to identify you as a voice participant when you join a room's voice chat.</strong></td><td>Providing voice chat</td></tr>
+    <tr><td><strong>Passcode</strong> (room join code)</td><td>Issued by Unity Relay when a room is created and shown on the host's screen (copy function available). When you invite friends in the Steam version, the passcode is included in the invitation and delivered to them through Steam</td><td>Joining a room</td></tr>
+    <tr><td><strong>Unity player ID (authentication ID), connection data, IP address</strong></td><td>After you agree, the Playtest connects to Unity services (Unity Authentication, Unity Relay) and signs in. By the nature of network communication, <strong>your IP address and similar data reach Unity's servers</strong>. <strong>This ID is sent to the host of your room and used to handle reconnection and kicks.</strong> <strong>In versions of the Playtest that include voice chat, it is also sent to the devices of everyone in your room when you join, to match voices to players (even in rooms where the host has turned voice chat off). (When you use voice chat, it is also passed to Vivox.)</strong> In neither case is it shown on screen. The Provider can view this ID and the career stats linked to it in Unity's dashboard.</td><td>Creating/joining rooms; relaying traffic; reconnection; kicks; voice chat</td></tr>
+    <tr><td><strong>Startup check</strong></td><td>After you agree, each time you launch the Playtest it reads one small file that the Provider has placed on GitHub (gist). It does not send your player name, ID, or game version. By the nature of network communication, <strong>your IP address, the time of the request, and the type of networking software reach GitHub</strong>. It is not read until you agree</td><td>Announcing new versions; temporarily disabling old versions or some features (such as voice chat); announcing the end of the Playtest</td></tr>
+    <tr><td><strong>Steam information</strong> (Steam version only)</td><td>When you launch the Steam version from Steam, the Playtest: (1) sends your <strong>Steam ID</strong> and a temporary authentication ticket to Unity Authentication and links them to your Unity account; (2) <strong>sends your Steam ID and a ticket to the host</strong> of your room, who uses Steam to confirm that it is really you and that you own the Playtest (not shown on screen); (3) reads your <strong>Steam profile name</strong> as the initial value for your player name; (4) gives Steam <strong>your room status and passcode</strong> for friend invitations and for showing your status in friends lists (e.g., "Waiting in lobby (3/8)"); (5) <strong>sends your Steam ID to the devices of everyone in your room</strong> (not shown on screen). Between players using the Steam version, this lets you open another player's <strong>Steam profile</strong> from the player list (it opens in the Steam Overlay; friend requests are sent from the Steam profile; what the profile shows depends on each player's Steam privacy settings), and players who played together appear in each other's Steam <strong>"Recently Played With"</strong> list (a Steam feature). The individually distributed version (zip, etc.), and the game when launched without Steam, do not do (1)–(5). Playtest sign-up and participation are handled by Valve (Steam), under Steam's privacy policy</td><td>Identity confirmation; linking career stats; initial name; friend invitations; distribution via Steam; opening other players' Steam profiles; "Recently Played With"</td></tr>
     <tr><td><strong>Consent record</strong></td><td>The versions of the Terms and Policy you agreed to are saved on your PC. Not sent to the Provider</td><td>Confirming consent; re-showing the screen after changes</td></tr>
     <tr><td><strong>Match records (test logs)</strong></td><td>Saved as CSV files <strong>on the host's PC</strong> (round results, duration, player counts, per-player-number kills/damage/score, positions where players were defeated, etc.). No names. <strong>Not sent automatically.</strong> You may submit them voluntarily when the Provider asks</td><td>Game balance tuning</td></tr>
-    <tr><td><strong>Career stats, settings, key bindings</strong></td><td>Stored only on your PC (not sent to the cloud)</td><td>Keeping stats and settings</td></tr>
+    <tr><td><strong>Career stats</strong></td><td>Stored on your PC and in <strong>Unity Cloud Save (Unity's cloud)</strong>; the cloud copy is the main one and the PC copy is a backup. In the Steam version, stats are linked to your Steam account, so they are the same on other PCs. In the individually distributed version, stats are not linked to a Steam account, so they may not be the same on other PCs. <strong>They are shown to people in the same room in the lobby</strong> (you can make them private in the settings). They are not saved to the cloud in some cases, such as when you start a second copy of the game on the same PC</td><td>Keeping and showing stats</td></tr>
+    <tr><td><strong>Settings and key bindings</strong> (including voice settings)</td><td>Stored only on your PC (not sent to the cloud)</td><td>Keeping settings</td></tr>
+    <tr><td><strong>Kick records</strong></td><td>The IDs of players the host has kicked are kept <strong>only on the host's device, until the room is closed</strong></td><td>Refusing rejoin attempts by kicked players</td></tr>
     <tr><td><strong>Log files</strong></td><td>Stored on your PC (may contain a folder path including your Windows user name). <strong>Not sent automatically.</strong> The Provider receives them only if you submit them with a bug report</td><td>Investigating bugs</td></tr>
     <tr><td><strong>Inquiries</strong></td><td>What you write in the contact form (Google Forms) and any files you choose to attach (logs, match records, etc.). Using the form requires signing in to a Google account. If you attach a file, the email address and display name of your Google account are visible to the Provider</td><td>Answering inquiries; investigating bugs</td></tr>
-    <tr><td><strong>Steam information</strong></td><td>Playtest sign-up and participation are handled by Valve (Steam). The Playtest does not read Steam identity information, and <strong>the Provider does not receive your Steam ID</strong>. Valve's handling follows Steam's privacy policy</td><td>Distribution via Steam</td></tr>
+    <tr><td><strong>Playtest application information</strong> (individually distributed version)</td><td>The Provider receives the contact details and other information you wrote when you applied (no other information is collected). It is deleted within 6 months after the test (beta) ends</td><td>Guiding testers; confirming your identity</td></tr>
   </tbody>
 </table>
 </div>
-<p>The Playtest does <strong>not</strong> collect email addresses, real names, addresses, location, voice, or Steam IDs (except what you write yourself in the contact form, and except the email address and display name of your Google account that are visible to the Provider when you attach a file). It does not use advertising, or the Provider's own usage analytics or crash reporting.</p>
+
+<p>The Playtest does <strong>not</strong> collect email addresses, real names, addresses, or location (except what you write yourself in the contact form, and except the email address and display name of your Google account that are visible to the Provider when you attach a file). <strong>The Provider does not record or store voice chat audio.</strong> It does not use advertising, or the Provider's own usage analytics or crash reporting.</p>
+
 <p>In the Playtest, the following data transmission features built into the Unity engine are disabled: usage analytics (Unity Analytics), performance reporting (Performance Reporting), crash reporting (Cloud Diagnostics), and engine diagnostics (Engine Diagnostics).</p>
 
 <h2>4. Sharing and service providers</h2>
@@ -58,77 +67,86 @@ Contact: contact form <a href="https://forms.gle/71q32SF4WA52dhFV9">https://form
   <li>We do not share your information with third parties without your consent, except as required by law.</li>
   <li>We entrust the following processing to service providers:
     <ul>
-      <li><strong>Unity Technologies</strong> (Unity Authentication, Unity Relay): anonymous sign-in, creating/joining rooms, relaying traffic (Unity's Privacy Policy: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a>)</li>
+      <li><strong>Unity Technologies</strong> (Unity Authentication, Unity Relay, <strong>Unity Vivox, Unity Cloud Save</strong>): sign-in (linking to your Steam account in the Steam version), creating/joining rooms, relaying traffic, <strong>relaying voice chat, storing career stats</strong> (Unity's Privacy Policy: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a> )</li>
       <li><strong>Google LLC</strong> (Google Forms, Google Drive): receiving and storing inquiries, bug reports, and attached files</li>
     </ul>
   </li>
   <li>The following companies handle information under their own policies:
     <ul>
-      <li><strong>Valve Corporation</strong> (Steam): Playtest sign-up and distribution</li>
+      <li><strong>Valve Corporation</strong> (Steam): Playtest sign-up and distribution; <strong>in the Steam version, identity confirmation, reading your profile name, friend invitations, and showing your status</strong>; <strong>opening profiles from the player list and recording "Recently Played With"</strong></li>
       <li><strong>GitHub, Inc.</strong> (GitHub Pages and Gist): hosting this page and serving the file the Playtest reads at startup. GitHub may log the IP addresses of page visitors and connecting devices for security purposes</li>
+      <li><strong>Google LLC (Google Drive) and Discord</strong> (individually distributed version): Google Drive is used for distribution, and Discord for communicating with testers. Each service's own terms and privacy policy apply</li>
     </ul>
   </li>
-  <li>Players in the same room (including the host) can see your player name and chat.</li>
+  <li>Players in the same room (including the host) can see your player name and chat, <strong>your voice and voice status if voice chat is on, and your career stats if they are set to public</strong>. <strong>Your Unity player ID and Steam ID are not shown on screen, but as described in section 3, your Unity player ID reaches the host's device (and, in versions that include voice chat, the devices of everyone in the room), and your Steam ID (Steam version only) reaches the devices of everyone in the room.</strong> Between players using the Steam version, players can open each other's Steam profiles from the player list, and appear in each other's Steam "Recently Played With" list.</li>
 </ol>
 
 <h2>5. International transfers</h2>
 <p>The companies above are located outside Japan (mainly in the United States), and <strong>information may be handled in the United States, Europe, Japan, or other countries</strong>.</p>
+
 <p><strong>Information under Article 28 of Japan's Act on the Protection of Personal Information (provision to third parties in foreign countries)</strong><br>
 Based on your consent on the consent screen, the Provider entrusts the handling of personal data to the following companies (section 4.2).</p>
+
 <div class="table-wrap">
 <table>
-  <thead><tr><th></th><th>Unity Technologies (Unity Authentication, Unity Relay)</th><th>Google LLC (Google Forms, Google Drive)</th></tr></thead>
+  <thead><tr><th></th><th>Unity Technologies (Unity Authentication, Unity Relay, Unity Vivox, Unity Cloud Save)</th><th>Google LLC (Google Forms, Google Drive)</th></tr></thead>
   <tbody>
     <tr><td><strong>Country of the company</strong></td><td>United States (California)</td><td>United States (California)</td></tr>
-    <tr><td><strong>Countries where data is handled</strong></td><td>Cannot be identified, because Unity Relay automatically selects a relay server region (Japan, elsewhere in Asia, Europe, the United States, etc.) based on network conditions. The main candidate is the United States</td><td>Cannot be identified, because Google stores data in data centers around the world. The main candidate is the United States</td></tr>
+    <tr><td><strong>Countries where data is handled</strong></td><td>Cannot be identified, because Unity uses servers in several countries depending on the service, and Unity Relay automatically selects a relay server region (Japan, elsewhere in Asia, Europe, the United States, etc.) based on network conditions. The main candidate is the United States</td><td>Cannot be identified, because Google stores data in data centers around the world. The main candidate is the United States</td></tr>
     <tr><td><strong>Measures taken by the company</strong></td><td>As far as the Provider has confirmed from Unity's data processing agreement (Data Processing Addendum) and public documents, Unity takes measures for the protection of personal information corresponding to the eight principles of the OECD Privacy Guidelines (the agreement provides that Unity is treated as an entrusted party under Japan's Act on the Protection of Personal Information and implements appropriate security measures)</td><td>Google publishes its policies on handling and protecting data in its Privacy Policy and related documents (correspondence to the eight OECD principles is being confirmed)</td></tr>
   </tbody>
 </table>
 </div>
-<p><strong>Personal data protection in the United States</strong>: There is no comprehensive federal data protection law; there are sector-specific laws and state laws (such as the California Consumer Privacy Act (CCPA)). The United States participates in the APEC Cross-Border Privacy Rules (CBPR) System. For details, see the survey by Japan's Personal Information Protection Commission (in Japanese): <a href="https://www.ppc.go.jp/enforcement/infoprovision/laws/offshore_report_america/">https://www.ppc.go.jp/enforcement/infoprovision/laws/offshore_report_america/</a> (survey as of October 2021)</p>
-<p>For other countries where data may be handled, see the Commission's page on foreign legal systems (in Japanese): <a href="https://www.ppc.go.jp/enforcement/infoprovision/laws/">https://www.ppc.go.jp/enforcement/infoprovision/laws/</a></p>
+
+<p><strong>Personal data protection in the United States</strong>: There is no comprehensive federal data protection law; there are sector-specific laws and state laws (such as the California Consumer Privacy Act (CCPA)). The United States participates in the APEC Cross-Border Privacy Rules (CBPR) System. For details, see the survey by Japan's Personal Information Protection Commission (in Japanese): <a href="https://www.ppc.go.jp/enforcement/infoprovision/laws/offshore_report_america/">https://www.ppc.go.jp/enforcement/infoprovision/laws/offshore_report_america/</a> (survey as of October 2021)<br>
+For other countries where data may be handled, see the Commission's page on foreign legal systems (in Japanese): <a href="https://www.ppc.go.jp/enforcement/infoprovision/laws/">https://www.ppc.go.jp/enforcement/infoprovision/laws/</a></p>
 
 <h2>6. Retention</h2>
 <ul>
-  <li>Data on your PC (name, settings, career stats, logs, match records, consent record) <strong>may remain after you uninstall the game</strong>. See section 8 to delete it.</li>
+  <li>Data on your PC (name, settings, backup of career stats, logs, match records, consent record) <strong>may remain after you uninstall the game</strong>. See section 8 to delete it.</li>
+  <li><strong>Career stats in the cloud</strong> (Unity Cloud Save) are kept during the Playtest. We will decide before the official release whether to carry them over to the final game; if not, they are deleted at the official release (if they are carried over, we will tell you in the final game's privacy policy).</li>
+  <li>The Provider does not store <strong>voice chat audio</strong>. According to Vivox, the information it handles (truncated IP address, user ID, device ID) is retained for up to 30 days.</li>
   <li>Logs, match records, and inquiries received by the Provider are kept <strong>until the official release of the game</strong> and then deleted. If we decide not to release the game, they are deleted at that time.</li>
-  <li>Retention by Unity, Google, Valve, and GitHub follows their own policies.</li>
+  <li><strong>Playtest application information</strong> is deleted within 6 months after the test (beta) ends.</li>
+  <li>Retention by Unity, Google, Valve, and GitHub follows their own policies. (Google Drive and Discord also follow their own policies.)</li>
 </ul>
 
 <h2>7. Security</h2>
-<p>Network traffic uses Unity Relay's encryption (DTLS). The Provider stores logs and other submissions in places where access is limited to the Provider. However, no system is completely secure.</p>
+<p>Network traffic uses Unity Relay's encryption (DTLS). Unity player IDs and Steam IDs are not shown on screen, and only short markers of them are written to logs. The Provider stores logs and other submissions in places where access is limited to the Provider. However, no system is completely secure.</p>
 
 <h2>8. Your rights and deleting data</h2>
 <ul>
   <li>You can delete data on your PC yourself:
     <ul>
       <li><strong>Name, settings, consent record</strong>: the registry key <code>HKEY_CURRENT_USER\Software\TylerWorks\THE CLEAN BREAKERS</code></li>
-      <li><strong>Career stats, logs, match records</strong>: <code>%USERPROFILE%\AppData\LocalLow\TylerWorks\THE CLEAN BREAKERS\</code></li>
+      <li><strong>Backup of career stats, logs, match records</strong>: <code>%USERPROFILE%\AppData\LocalLow\TylerWorks\THE CLEAN BREAKERS\</code></li>
+      <li><strong>Deleting data on your PC does not delete your career stats in the cloud.</strong> In the Steam version, your cloud stats come back when you play with the same Steam account. <strong>In the individually distributed (zip) version, deleting the data on your PC (the registry) starts you as a different player.</strong> Your previous cloud lifetime stats will no longer be visible from your PC (the cloud-side record itself remains).</li>
     </ul>
   </li>
-  <li>To request disclosure, correction, deletion, or suspension of use of information the Provider holds (such as submitted logs or inquiries), contact us through the form in section 1. We will verify your identity and respond in accordance with the law.</li>
-  <li>For information held by Unity, Google, Valve, or GitHub, please contact them directly. Note that the Provider may not be able to identify or delete your Unity anonymous authentication ID.</li>
+  <li>To request disclosure, correction, deletion, or suspension of use of information the Provider holds (such as <strong>career stats in the cloud, your Unity account (your Unity player ID and its link to your Steam account), information handled by Vivox</strong>, submitted logs, or inquiries), contact us through the form in section 1. We will verify your identity and respond in accordance with the law. To identify the relevant data, we may ask for information such as <strong>the URL of your Steam profile page</strong>. <strong>For users of the individually distributed version, we verify your identity using the contact details you gave when you applied.</strong> (We do not collect any new information for this.) If we cannot identify it, we may be unable to respond.</li>
+  <li>For information held by Google, Valve, or GitHub, please contact them directly.</li>
   <li>The Provider does not sell personal information.</li>
 </ul>
 
 <h2>9. Withdrawing consent</h2>
-<p>To withdraw your consent, stop using the Playtest and delete the data on your PC as described in section 8 (this also deletes the consent record). To have information held by the Provider deleted, contact us through the form in section 1.</p>
+<p>To withdraw your consent, stop using the Playtest and delete the data on your PC as described in section 8 (this also deletes the consent record). <strong>Deleting data on your PC does not delete your career stats in the cloud.</strong> To request deletion or other handling of information held by the Provider (including career stats in the cloud), contact us through the form as described in section 8. We will verify your identity and respond in accordance with the law.</p>
 
 <h2>10. Children</h2>
 <p>The Playtest is intended for users aged 13 or older; users under 13 may not use it. Minors must have their parent's or guardian's consent. If we learn that we have received information from a child under 13, we will delete it. Parents should make sure their children do not enter personal information as player names or in chat.</p>
 
 <h2>11. Changes</h2>
-<p>We will update this Policy when features such as voice chat, Steam ID usage, automatic submission, or cloud saving are added. <strong>For material changes, we will ask for your consent again on the in-game consent screen.</strong> Minor changes that do not disadvantage users, such as fixing typos or updating contact details, are made by updating this page.</p>
+<p>We will update this Policy when features such as automatic submission or usage analytics are added. <strong>For material changes, we will ask for your consent again on the in-game consent screen.</strong> Minor changes that do not disadvantage users, such as fixing typos or updating contact details, are made by updating this page.</p>
 
 <h2>12. For users in the EU/EEA and the UK</h2>
 <p>This section applies if the EU General Data Protection Regulation (GDPR) or the UK GDPR applies to our processing of your personal data.</p>
+
 <ol>
   <li><strong>Controller</strong>: The Provider (see section 1) is the controller. Unity Technologies processes personal data on our behalf as a processor. Google LLC receives and stores the inquiries and attached files you send through the contact form (section 4.2).</li>
   <li><strong>Legal bases</strong>:
     <ul>
-      <li>Anonymous sign-in, creating and joining rooms, relaying traffic, and the startup check: necessary to provide the Playtest under the Terms of Use (performance of a contract, Article 6(1)(b) GDPR).</li>
+      <li>Sign-in (linking to your Steam account in the Steam version), creating and joining rooms, relaying traffic, voice chat, saving and showing career stats, kicks by the host, identity confirmation and friend invitations in the Steam version, and the startup check: necessary to provide the Playtest under the Terms of Use (performance of a contract, Article 6(1)(b) GDPR).</li>
       <li>Investigating bugs, keeping the Playtest secure and fair, and handling logs, match records, and inquiries that you choose to send us: our legitimate interests in testing and improving the game and responding to you (Article 6(1)(f) GDPR).</li>
-      <li>Online play is not possible without the anonymous sign-in. Sending logs, match records, or inquiries is optional.</li>
+      <li>Online play is not possible without signing in. Sending logs, match records, or inquiries is optional.</li>
     </ul>
   </li>
   <li><strong>International transfers</strong>: The Provider is located in Japan, which is covered by an adequacy decision of the European Commission. Unity and Google are located in the United States. Where personal data is transferred to a country without an adequacy decision, we rely on the safeguards offered by those companies, such as the European Commission's Standard Contractual Clauses included in Unity's Data Processing Addendum.</li>
@@ -136,7 +154,7 @@ Based on your consent on the consent screen, the Provider entrusts the handling 
   <li><strong>Complaints</strong>: You have the right to lodge a complaint with a supervisory authority, in particular in the EU/EEA member state where you live or work or where the alleged infringement took place. In the UK, this is the Information Commissioner's Office (ICO).</li>
 </ol>
 
-<footer>THE CLEAN BREAKERS Playtest — Privacy Policy, Version 1.0 (November 12, 2026)</footer>
+<footer>THE CLEAN BREAKERS Playtest — Privacy Policy, Version 2.0 (December 2, 2026)</footer>
 </main>
 </body>
 </html>
